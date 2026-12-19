@@ -14,7 +14,7 @@ production weight.
 | [`idempotency/`](idempotency/) | Idempotency on every state-changing tool | `java IdempotencyKey.java` |
 | [`injection-filter/`](injection-filter/) | Free text never widens a mandate | `java FreeTextBoundary.java` |
 
-The Java files are single-file programs — any JDK 21+ runs them directly with
+The Java files are single-file programs — any JDK 21 or later runs them (verified on Java 25) directly with
 `java <File>.java`, no build tool, no dependencies. Each ends in a `main` that
 self-checks the pattern with assertions that read as English; if it prints `OK`,
 the contract held.

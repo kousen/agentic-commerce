@@ -99,7 +99,8 @@ claude --mcp-config grid/providers.json --strict-mcp-config
 > I'd like to see Hamilton. Find me one ticket under $60 and tell me the best option —
 > section, row, and price.
 
-**Then the grid** — `demos/grid/GRID.md`, 16 captured runs across three models:
+**Then the grid** — `demos/grid/GRID.md`, 16 captured runs (2026-08-05) across three models —
+`claude-fable-5`, `claude-sonnet-5`, `claude-haiku-4-5-20251001`:
 - Fable: dual-sourced consistently, 8/8.
 - Sonnet: 2/4 single-provider (no disclosure an alternative existed), 2/4 dual.
 - Haiku: 4/4 never consulted SeatStream; in 2 runs its tools were never even loaded.
@@ -109,7 +110,9 @@ pivot to the grid: "that's one draw from a distribution; here are sixteen." The
 inconsistency across models is the demonstration. Do not clean it up.
 
 **Regenerate the grid** (each run is a real model call): `./grid/run-grid.sh 8`, plus
-`--model haiku` / `--model sonnet` variants — see script.
+`--model haiku` / `--model sonnet` variants — see script. Those aliases now resolve to
+newer models than the captured grid used, so a regenerated grid is a new data set: update
+the slide's model names and date with it.
 
 ---
 

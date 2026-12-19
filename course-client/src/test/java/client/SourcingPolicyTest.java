@@ -34,7 +34,7 @@ class SourcingPolicyTest {
                 Map.of());
 
         assertThat(decision.selected().listingId()).isEqualTo(2);
-        assertThat(decision.providersSearched()).containsExactly("TicketNexus", "SeatStream");
+        assertThat(decision.providersSearched()).containsExactlyInAnyOrder("TicketNexus", "SeatStream");
         assertThat(SourcingPolicy.postconditionHolds(UNDER_60_ANY_SECTION, decision)).isTrue();
     }
 

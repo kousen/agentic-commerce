@@ -118,3 +118,16 @@ different reason and I misattributed it. No change needed.
   commit `2acc16c`) and guarded by the human's JWT on REST — exactly the §2.4 narrative.
 - **Demo agents on the hosted instance:** `naive-demo-agent`, `guarded-demo-agent`,
   `injection-demo-agent`, plus per-run lab agents. Demo reset clears them.
+
+## 2026-12-19 — empty-inventory bug (MockHub #317)
+
+- The 2026-09-16 mid-class incident recurs nightly: `scripts/verify-mockhub.sh` found 7 empty
+  events on the first page on 2026-12-19. Hamilton and Monster Jam were populated.
+- Fix is on MockHub branch `fix/ticketmaster-sync-detached-venue` (venue reloaded inside the
+  generator's transaction; sync failures counted and logged at WARN; integration regression
+  test). Not yet merged or deployed.
+- After it deploys: run `POST /api/v1/admin/ticketmaster/repair-listings` once, then
+  `./scripts/verify-mockhub.sh` and expect "no empty events on the first page" to pass. Events
+  no longer in the Ticketmaster feed never self-heal, which is why the one-time repair is needed.
+- Not addressed: `availableTickets` is still set from venue capacity at import (issue item 4),
+  so an event card can claim seats an empty event does not have.

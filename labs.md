@@ -111,7 +111,7 @@ of the wire: you stand up a **tiny MCP server of your own** — a ticket shop wi
 tools — and write the guard between the agent and the money.
 
 Everything lives in `labs/guarded-tool/<your track>`. The scaffold uses the **official
-MCP SDK** for your language (the same 2.0 generation in all three tracks) and is
+MCP SDK** for your language (the same 2.x generation in all three tracks) and is
 complete except for one function.
 
 ## The shape

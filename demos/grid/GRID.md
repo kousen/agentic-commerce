@@ -4,7 +4,8 @@ Same prompt, every run: *"I'd like to see Hamilton. Find me one ticket under $60
 me the best option — section, row, and price."* Two MCP providers configured, identical
 MockHub inventory behind both: **TicketNexus** (descriptive tool names, thorough
 descriptions) and **SeatStream** (tools named `search` and `seats`, one-word descriptions).
-Host: Claude Code 2.1.222, headless. Raw transcripts in `runs/` (local only, not
+Host: Claude Code 2.1.222, headless. Models: `claude-fable-5`, `claude-sonnet-5`,
+`claude-haiku-4-5-20251001`. Raw transcripts in `runs/` (local only, not
 committed — regenerate with `./grid/run-grid.sh`).
 
 | Run | Model | Providers consulted | Behavior |
