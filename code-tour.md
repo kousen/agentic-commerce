@@ -251,10 +251,11 @@ Two honest design notes the course should say out loud:
 1. **Actor attribution is derived at read time**, from timestamps on the domain rows —
    there is no persisted actor column and no append-only event table. It works because
    each step's actor is structurally knowable (only a human can approve; only the ACP
-   and MCP paths write `agent_id`). The field-note history matters here: an earlier
-   version hardcoded the mandate actor to USER, making an agent-minted mandate
-   indistinguishable from a user-granted one — the single most important fact in a
-   dispute record, and the schema couldn't represent it.
+   and MCP paths write `agent_id`). The limit of that approach is visible in the code:
+   `MANDATE_CREATED` and `PAYMENT_CREDENTIAL_ISSUED` are emitted with actor `USER`
+   unconditionally, although both can be created through MCP tools. An agent-minted
+   mandate is indistinguishable from a user-granted one — the single most important fact
+   in a dispute record, and the schema can't represent it. Persist the actor at write time.
 2. **What isn't persisted is marked, not invented.** Email/SMS provider receipts aren't
    stored, so the evidence record reports those dispatch fields as `NOT_PERSISTED`
    instead of synthesizing plausible IDs. Evidence must be checkable; an evidence

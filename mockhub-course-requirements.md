@@ -131,3 +131,21 @@ different reason and I misattributed it. No change needed.
   no longer in the Ticketmaster feed never self-heal, which is why the one-time repair is needed.
 - Not addressed: `availableTickets` is still set from venue capacity at import (issue item 4),
   so an event card can claim seats an empty event does not have.
+
+## 2026-12-19 — authority can be created through MCP (open, not yet filed as an issue)
+
+Re-verified against MockHub `main@80e4b45`. First raised in the 2026-09-16 materials review.
+
+- `McpConfig` registers `MandateTools` and `PaymentCredentialTools`. `createMandate` takes
+  the agent's proposed scope, ceilings and approval mode and saves an ACTIVE mandate for the
+  authenticated user; `issuePaymentCredential` does the same for payment authority. OAuth
+  binds the caller to the right human but requests no scopes, so nothing separates shopping
+  from granting authority.
+- `AgentPurchaseEvidenceService` emits `MANDATE_CREATED` and `PAYMENT_CREDENTIAL_ISSUED` with
+  actor `USER` unconditionally, so the evidence record cannot show that an agent did it.
+- The course now teaches this as the limit of Lab 1 (labs.md "What five passing tests do not
+  prove", one slide after the fifth-test slide) instead of claiming the platform prevents it.
+- Proper fix, if wanted: move mandate and credential creation behind a human-only or
+  separately scoped surface, add a test per route that creates or widens authority, and
+  persist the actor at write time. If MockHub is fixed, the new slide and lab section should
+  change from "this door is open" to "this door was open; here is the commit".

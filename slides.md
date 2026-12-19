@@ -1378,8 +1378,8 @@ sequenceDiagram
 
 - The elicitation is **fulfilled by the client**, with the human in the loop
 - It is **not a tool the agent can call on itself** — the capability is not in its world
-- All state rides in the payload, so any stateless instance can resume
 - The customer approves **in conversation**, in the host's UI — no second visit to the site
+- State rides in the payload — so it is **attacker-controlled on the way back**; sign it
 
 </v-clicks>
 
@@ -1389,8 +1389,9 @@ sequenceDiagram
 
 <div class="pt-8 text-xl">
 
-What the merchant-side fix enforces by architectural discipline, the protocol now
-enforces for you.
+The protocol carries the question. **Binding the answer to the purchase is still your
+code:** quote the all-in price yourself, sign it into the state, complete only that
+checkout. And you are trusting the host to have shown a human the question.
 
 </div>
 
@@ -1553,6 +1554,32 @@ assert 401.
 
 Why write this one yourself: if it ever failed, every other boundary in the lab would
 be decorative. An agent that can mint its own mandate can grant itself any ceiling.
+
+</div>
+
+</v-click>
+
+---
+
+# What five passing tests do not prove
+
+A passing test proves **one door is locked** — not the doors you didn't try.
+
+<v-clicks>
+
+- The lab tests **one credential on one path**: the ACP key against the human's REST endpoints
+- MockHub's **MCP server** registers `createMandate` and `issuePaymentCredential` as tools
+- An MCP agent is bound to the right human — but nothing separates *may shop* from *may grant authority*
+- It can write itself an `AUTO_PURCHASE` mandate with any ceiling, and never needs an approval
+
+</v-clicks>
+
+<v-click>
+
+<div class="pt-6 text-xl">
+
+Take home: **list every way authority is created or widened** in your system, and write
+the fifth test against each one.
 
 </div>
 
@@ -1859,8 +1886,9 @@ TICKETS_DISPATCHED    SYSTEM  sms,email  10:09:06
 
 **Two of those rows are a human. That is the distinction a chargeback turns on.**
 
-Two design notes from the real thing: an early version hardcoded the mandate actor to
-USER — an agent-minted mandate was indistinguishable from a user-granted one. And what
+Two design notes from the real thing: this timeline is rebuilt from domain rows, and it
+labels every mandate USER — so a mandate an agent created through the MCP tool looks
+exactly like one the customer granted. Record the actor when the action happens. And what
 isn't persisted is marked `NOT_PERSISTED`, never invented. **Evidence must be
 checkable, not narrative** — a record that fabricates is worse than a gap.
 

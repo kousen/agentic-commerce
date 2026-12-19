@@ -55,17 +55,33 @@ architecture permitted it — an approval the agent can invoke is not an approva
 
 **Server:** `demos/src/guarded-tools.ts` — same boundary, no approval tool. `buyTickets`
 returns a 2026-07-28 **input_required** result; the approval question is fulfilled by the
-client, with the human in the loop. On approval the server records a real approval
-artifact and completes the purchase — the whole chain is auditable on MockHub.
+client, with the human in the loop. The server quotes the all-in price itself, signs the
+quote into the request state, and an approval completes only that checkout. On approval
+it records a real approval artifact — the whole chain is auditable on MockHub.
 
-**Protocol-level proof (works today, verified 2026-08-05):**
+**Protocol-level proof (works today, verified 2026-12-19):**
 ```bash
 cd demos
 npx tsx src/test-guarded-client.ts decline   # question appears host-side; no purchase
 npx tsx src/test-guarded-client.ts approve   # question, consent, COMPLETED order
+npx tsx src/test-guarded-forgery.ts          # a dishonest host tries three cheats; no purchase
 ```
-The scripted host prints `[HOST UI] Your agent wants to buy listing … Approve?` — that
-line **is** the demo's thesis: the question reached the host, not the agent.
+The scripted host prints `[HOST UI] Your agent wants to buy listing … for $26.31 all-in
+($23.92 + $2.39 service fee). Approve?` — that line **is** the demo's thesis: the question
+reached the host, not the agent, and the price in it is the merchant's, not the model's.
+The scripted host picks a random listing; if it answers 409 "no longer available", that
+listing is held by an earlier run — run it again.
+
+**The forgery script is the stronger teaching beat.** It plays a host that cheats: it
+sends an approval before any question was asked (ignored — the question is asked), edits
+the price inside a genuine quote (rejected), and replays a genuine approval against a
+different listing (declined). Say what it does *not* cover: a host that simply answers
+"yes" without showing a human. The protocol cannot see that; the merchant approval page
+of §2.4 can.
+
+The two scripted hosts differ on the wire: `test-guarded-client.ts` uses the SDK's default
+legacy handshake, where the rounds happen inside the server; `test-guarded-forgery.ts`
+pins `2026-07-28` and drives each round by hand.
 
 **Interactive host:** Claude Code ≥2.1.76 renders MCP elicitation in its terminal UI
 (Claude Desktop does not support elicitation at all — GitHub issue #41110). Whether the

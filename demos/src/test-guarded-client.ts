@@ -34,7 +34,7 @@ console.log(`agent picked: ${listing.event} ${listing.section} row ${listing.row
 
 const result: any = await client.callTool({
   name: "buyTickets",
-  arguments: { listingId: listing.listingId, expectedPrice: listing.price },
+  arguments: { listingId: listing.listingId },
 });
 
 console.log("final result:", result.content?.[0]?.text ?? JSON.stringify(result));
