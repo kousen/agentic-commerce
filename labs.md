@@ -12,14 +12,14 @@ Both use the language track you picked at setup.
 
 You are the customer. An AI agent shops for tickets on your behalf. The only authority it
 holds is a **mandate** you created — a per-transaction spending ceiling and an approval mode.
-This lab proves, with tests you run yourself, that the boundary is enforced by the platform,
-not by the agent's good behavior.
+This lab proves, with tests you run yourself, that on the agentic checkout path the
+boundary is enforced by the platform, not by the agent's good behavior.
 
 ## The contract, in English
 
 - **Precondition** — a mandate exists, and it is the *only* authority the agent holds.
 - **Postcondition** — every purchase inside the mandate can succeed; everything outside is refused.
-- **Invariant** — nothing the agent can do changes the mandate's boundaries.
+- **Invariant** — nothing the agent can do *with the credential it holds in this lab* changes the mandate's boundaries.
 
 ## Before you run: predict
 
@@ -70,6 +70,27 @@ itself any ceiling, any scope, any approval mode. The artifact the model cannot 
 entire foundation — which is exactly why it's the one you should not take our word for.
 
 Solutions for all three tracks are in `labs/SOLUTIONS.md` — after you've written your own.
+
+## What five passing tests do not prove
+
+A passing test proves one door is locked. It says nothing about the doors you didn't try.
+
+- **The lab tests one credential on one path.** The agent holds the ACP API key and knocks
+  on the human's REST endpoints. Five tests, five 401s and 409s — on that path.
+- **MockHub has another door, and it is open.** Its MCP server registers `createMandate`
+  and `issuePaymentCredential` as tools. An agent connected over MCP is authenticated as
+  the right human (it cannot act for anyone else), but nothing separates *permission to
+  shop* from *permission to grant authority*. That agent can create an `AUTO_PURCHASE`
+  mandate with any ceiling it likes and never needs to approve anything.
+- **So the thesis is a design rule, not a fact about this platform.** "Authority comes
+  from artifacts the model cannot mint" is what you must build. MockHub gets it right on
+  the checkout path and wrong on the MCP management tools — which makes it an honest
+  example rather than a finished one.
+
+The exercise to take home: **list every way authority is created or widened in your
+system** — every endpoint, tool, admin screen and batch job — and write the fifth test
+against each one. The fix is a separately privileged, human-only surface for granting
+authority; identity alone is not enough.
 
 ## What each test actually does (walkthrough reference)
 

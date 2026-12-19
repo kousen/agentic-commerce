@@ -49,7 +49,9 @@ machine. No accounts, API keys, Docker, or databases.
 tests you run, that the boundary is enforced by the platform rather than by the agent's
 good behavior: the ceiling holds, a revoked mandate grants nothing, a purchase needing
 approval cannot complete without one, and the agent's credential cannot approve anything.
-You write the fifth test yourself — an agent cannot mint its own mandate.
+You write the fifth test yourself — the agent's credential cannot mint its own mandate —
+and then look at what five passing tests do *not* prove: MockHub's MCP server has a
+second door the lab never knocks on.
 
 **Lab 2.** You stand up a tiny MCP server of your own — official SDK, your language —
 and write the guard between the agent and the money: five to ten lines of deterministic
