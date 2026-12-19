@@ -3,11 +3,11 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "checkpoint": "vitest run tests/checkpoint.test.ts",
+    "checkpoint": "vitest run tests/checkpoint.test.ts --reporter=verbose --disableConsoleIntercept",
     "test": "vitest run"
   },
   "devDependencies": {
     "typescript": "^5.7.0",
-    "vitest": "^5.0.5"
+    "vitest": "^5.1.2"
   }
 }

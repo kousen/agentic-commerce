@@ -17,3 +17,6 @@ dist-check/
 .slidev/
 agentic-commerce-slides.pdf
 bin/
+
+# Internal materials review; kept local until its findings are addressed
+course-evaluation-*.md

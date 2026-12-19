@@ -10,9 +10,9 @@ in; you only need **one**.
 
 | Track | You need | Check with |
 |---|---|---|
-| Java | Java 21+ (Gradle comes with the project) | `java -version` |
+| Java | Java 25 (Gradle comes with the project, and downloads Java 25 if you only have another version) | `java -version` |
 | Python | Python 3.11+ | `python3 --version` |
-| TypeScript | Node 20+ | `node --version` |
+| TypeScript | Node 26 (current LTS; Node 24 also works) | `node --version` |
 
 ## 2. Clone the course repository
 
@@ -42,12 +42,13 @@ npm install
 
 ## 4. Run the checkpoint
 
-This makes one call to the hosted course platform (MockHub) and prints a line.
+This makes one call to the hosted course platform (MockHub) and prints a line. Run it
+from the repository root (Python: with the virtual environment from step 3 still active).
 
 | Track | Command |
 |---|---|
 | Java | `cd labs/java && ./gradlew checkpoint` |
-| Python | `cd labs/python && pytest -k checkpoint` |
+| Python | `cd labs/python && python -m pytest -s -k checkpoint` |
 | TypeScript | `cd labs/typescript && npm run checkpoint` |
 
 You should see:

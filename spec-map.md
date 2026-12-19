@@ -27,7 +27,7 @@ behaves like an ordinary HTTP API. Elicitation became multi-round-trip and state
 sampling entered deprecation; MCP Apps and Tasks became official extensions. The most
 broadly adopted spec in this list by a wide margin.
 
-**AP2 — Agent Payments Protocol.** Started at Google, donated to the FIDO Alliance April
+**AP2 — Agent Payments Protocol.** Started at Google, donated to the FIDO Alliance in
 2026 with ~60 organizations. Defines mandates as verifiable digital credentials — artifacts
 the model cannot mint, which is why this course's mandate concept maps to it. Strong
 institutional backing; production deployments still pilot-stage.
@@ -38,6 +38,7 @@ March 2026 after only a few dozen merchants went live; the spec survives via Str
 Agentic Commerce Suite. A useful cautionary tale about protocol vs. product.
 
 **UCP — Universal Commerce Protocol.** Google + Shopify, announced January 2026, Apache 2.0.
+The August 2026 release widened it beyond shopping to lodging and food.
 Broader than ACP: discovery through order management, with MCP, A2A, and AP2 support built
 in — a composition layer, not a competitor. Live on Google surfaces; the most commercially
 active of the commerce protocols.

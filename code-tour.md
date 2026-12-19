@@ -32,7 +32,8 @@ Two documents, two serving mechanisms:
 - **`/llms.txt`** is a static file: `backend/src/main/resources/static/llms.txt`,
   permitted anonymously at `SecurityConfig.java:81`. Maintained prose — which is why
   drift is its failure mode (see below).
-- **`/.well-known/agent.json`** is *generated*: `a2a/controller/AgentCardController.java:34`
+- **`/.well-known/agent.json`** (the pre-1.0 A2A path; A2A 1.0 uses `agent-card.json`, which
+  this frozen release does not serve) is *generated*: `a2a/controller/AgentCardController.java:34`
   builds the card from the code that serves the API — interfaces, OAuth metadata URL,
   and four skills with example utterances (`buildSkills()`, `:67–114`). The base URL is
   configuration (`mockhub.public-base-url`), so dev and prod cards are both truthful.
@@ -66,7 +67,8 @@ are the interface; MockHub writes them for a reader that has never seen the doma
 - Without it: `mcp/McpApiKeyFilter.java:26` checks a single static `X-API-Key` — that
   authenticates the *deployment*, not a person.
 - With it (production): `mcp/config/McpOAuth2SecurityConfig.java:75` stands up an
-  embedded authorization server with Dynamic Client Registration (`:112`) and a
+  embedded authorization server with Dynamic Client Registration (`:112`; deprecated in
+  the 2026-07-28 MCP spec in favor of Client ID Metadata Documents, kept here as frozen) and a
   resource server validating Bearer JWTs on `/mcp/**` with audience checks (`:153–170`).
 
 **The pinning point** is `McpAuthenticatedEmailFilter` (`:62–73`): it takes the token

@@ -18,7 +18,6 @@ drawings:
   persist: false
 transition: slide-left
 title: "Agentic Commerce"
-mdc: true
 slidev:
   slide-number: true
 ---
@@ -400,7 +399,7 @@ remember that, it becomes the whole argument in Module 2.
 
 - **Solves:** how an agent finds out you exist and what you allow
 - `/llms.txt` — your API described in prose, like robots.txt's opposite number: thirty years after a file to keep robots out, this one invites them in
-- `/.well-known/agent.json` — capabilities, named skills, security scheme, machine-readable
+- An agent card — capabilities, named skills, security scheme, machine-readable. A2A 1.0 serves it at `/.well-known/agent-card.json`; MockHub's frozen release still uses the older `agent.json` path
 - Generate the card **from the code that serves the API**, so it cannot drift
 
 </v-clicks>
@@ -440,11 +439,11 @@ Visa and Mastercard.
 
 # UCP — Universal Commerce Protocol
 
-**Google + Shopify**, Apache 2.0.
+**Google + Shopify** at launch, now a wider group; Apache 2.0.
 
 <v-clicks>
 
-- **Solves:** the whole journey, not just checkout — catalog, cart, identity, orders
+- **Solves:** the whole journey, not just checkout — catalog, cart, identity, orders; since August 2026, lodging and food as well as shopping
 - Discovery via a manifest where you declare what you support
 - **Composes the others** — MCP, A2A, and AP2 support built in; a composition layer, not a competitor
 - Live on Google Search AI Mode, Gemini, YouTube Shopping — the most commercially active spec here
@@ -535,7 +534,7 @@ already knows it cannot simply buy things.
 
 # Step 1 — the agent card
 
-`/.well-known/agent.json`, also real:
+`/.well-known/agent.json` (the pre-1.0 A2A path — new builds use `agent-card.json`), also real:
 
 ```json
 {
@@ -662,11 +661,11 @@ distribution tells you nothing.
 
 # The grid
 
-| Model | Runs | Consulted both providers |
+| Model (captured 2026-08-05) | Runs | Consulted both providers |
 |---|---|---|
-| Fable | 8 | **8 / 8** — consistent, cross-checked inventory |
-| Sonnet | 4 | **2 / 4** — no disclosure when it skipped one |
-| Haiku | 4 | **0 / 4** — SeatStream's tools were never even *loaded* |
+| Fable 5 | 8 | **8 / 8** — consistent, cross-checked inventory |
+| Sonnet 5 | 4 | **2 / 4** — no disclosure when it skipped one |
+| Haiku 4.5 | 4 | **0 / 4** — SeatStream's tools were never even *loaded* |
 
 <div class="pt-6">
 
@@ -771,7 +770,8 @@ buyTickets(String userEmail, ...)   // ← an assertion, not a credential
 **Correction, as a build:** the human logs in once, in a browser, and authorizes the
 client. Identity binds from the authenticated token at the transport layer — OAuth 2.1
 with Dynamic Client Registration, subject pinned per request. The cart is a row that
-belongs to that identity.
+belongs to that identity. (DCR is what this frozen release uses; the 2026-07-28 MCP spec
+deprecates it in favor of Client ID Metadata Documents — start there in a new build.)
 
 ```java
 buyTickets(String listingId, int quantity)  // identity comes from the token
@@ -2143,6 +2143,11 @@ into identity, authority, tool design, evidence, and deployment durability.
 | 9 | Evidence must be checkable, not narrative | `course-client` evidence record |
 
 </div>
+
+<style>
+/* nine rows: tighten row spacing so the last one fits; type size unchanged */
+.slidev-layout td { padding-top: 0.3rem; padding-bottom: 0.3rem; }
+</style>
 
 ---
 

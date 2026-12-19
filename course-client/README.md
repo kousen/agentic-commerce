@@ -1,7 +1,7 @@
 # course-client — the buyer's side, as code
 
 The course's Module 3 §3.4 reference: what a **trustworthy buyer's representative** does
-that no protocol does for it. Spring Boot 4 / Spring AI 2 (the instructor stack), Java 21+.
+that no protocol does for it. Spring Boot 4 / Spring AI 2 (the instructor stack), Java 25.
 
 The heart is deliberately **not an LLM**:
 
