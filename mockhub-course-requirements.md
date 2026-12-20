@@ -149,3 +149,15 @@ Re-verified against MockHub `main@80e4b45`. First raised in the 2026-09-16 mater
   separately scoped surface, add a test per route that creates or widens authority, and
   persist the actor at write time. If MockHub is fixed, the new slide and lab section should
   change from "this door is open" to "this door was open; here is the commit".
+
+## 2026-12-20 — scheduler froze on its own cleanup job (fixed, MockHub #336)
+
+- **Symptom:** `verify-mockhub.sh` still reported 7 empty events the morning after the #317 fix. The 04:00 UTC Ticketmaster sync never ran: the single scheduler thread had been silent since 2026-12-20 00:09 UTC, so pricing, cleanup and reminders were dead too. The site kept answering requests.
+- **Cause:** `LifecycleCleanupService.runCleanup` expired listings for an event that had just passed, then failed an abandoned checkout on the same ticket through `REQUIRES_NEW`. The second connection waited on a row lock held by the first. Triggered by two checkouts the guarded-demo forgery script left on a Hamilton event hours before its date.
+- **Fix:** abandoned checkouts are failed first, before the cleanup transaction writes anything. Merged and deployed 2026-12-20 13:01 ET; the first cleanup run completed and pricing resumed.
+- **Still open (not filed as issues):**
+  - Same hazard in `AgentPurchaseApprovalService.markFailed` after `validateApprovedForCompletion` locks the approval row, reachable from MCP `confirmOrder` and ACP checkout completion when payment fails. Read from code, not reproduced. Lab 1 and the guarded demo use this path.
+  - `expireListingsAndReleaseTickets` frees a ticket a still-pending checkout has reserved; sweeping that order later is refused and it stays PENDING.
+  - The fix depends on step order; a `lock_timeout` on the inner transaction would make a recurrence a logged error.
+- **For class:** avoid leaving abandoned checkouts on events within a day of their date. Check the scheduler is alive before class: `railway logs` should show a pricing line every five minutes.
+
